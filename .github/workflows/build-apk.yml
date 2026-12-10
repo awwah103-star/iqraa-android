@@ -1,0 +1,57 @@
+# Baut bei jedem Hochladen (push) automatisch die APK.
+# Ergebnis: GitHub → Actions → neuester Lauf → unten „Artifacts“ → iqraa-apk herunterladen.
+name: APK bauen
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:      # zusätzlich per Knopf „Run workflow“ startbar
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Signierschlüssel bereitstellen
+        env:
+          KEYSTORE_B64: ${{ secrets.IQRAA_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/iqraa.jks"
+            echo "IQRAA_KEYSTORE=$RUNNER_TEMP/iqraa.jks" >> "$GITHUB_ENV"
+          else
+            echo "::warning::Kein Signierschlüssel hinterlegt – es wird nur eine unsignierte APK gebaut."
+          fi
+
+      - name: APK bauen
+        env:
+          IQRAA_KEYSTORE_PASSWORD: ${{ secrets.IQRAA_KEYSTORE_PASSWORD }}
+          IQRAA_KEY_ALIAS: ${{ secrets.IQRAA_KEY_ALIAS }}
+          IQRAA_KEY_PASSWORD: ${{ secrets.IQRAA_KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleRelease
+
+      - name: Versionsnummer lesen
+        id: ver
+        run: echo "name=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)" >> "$GITHUB_OUTPUT"
+
+      - name: APK umbenennen
+        run: |
+          mkdir -p out
+          cp app/build/outputs/apk/release/*.apk "out/Iqraa-${{ steps.ver.outputs.name }}.apk"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: iqraa-apk-${{ steps.ver.outputs.name }}
+          path: out/*.apk

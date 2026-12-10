@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Reines Android-Theme ohne Zusatzbibliotheken; die App malt ihre Oberfläche selbst (HTML). -->
+    <style name="Theme.Iqraa" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/iqraa_bg</item>
+        <item name="android:statusBarColor">@color/iqraa_bg</item>
+        <item name="android:navigationBarColor">@color/iqraa_bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

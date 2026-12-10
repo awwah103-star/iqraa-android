@@ -40,7 +40,12 @@ jobs:
           IQRAA_KEY_PASSWORD: ${{ secrets.IQRAA_KEY_PASSWORD }}
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon assembleRelease
+          if [ -n "$IQRAA_KEYSTORE" ]; then
+            ./gradlew --no-daemon assembleRelease
+          else
+            # Ohne eigenen Schlüssel: Debug-APK (installierbar, aber Updates nur mit demselben Lauf-Schlüssel)
+            ./gradlew --no-daemon assembleDebug
+          fi
 
       - name: Versionsnummer lesen
         id: ver
@@ -49,7 +54,11 @@ jobs:
       - name: APK umbenennen
         run: |
           mkdir -p out
-          cp app/build/outputs/apk/release/*.apk "out/Iqraa-${{ steps.ver.outputs.name }}.apk"
+          if ls app/build/outputs/apk/release/*.apk >/dev/null 2>&1 && [ -n "$IQRAA_KEYSTORE" ]; then
+            cp app/build/outputs/apk/release/*.apk "out/Iqraa-${{ steps.ver.outputs.name }}.apk"
+          else
+            cp app/build/outputs/apk/debug/*.apk "out/Iqraa-${{ steps.ver.outputs.name }}-debug.apk"
+          fi
 
       - uses: actions/upload-artifact@v4
         with:

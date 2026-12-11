@@ -271,3 +271,8 @@ Gilt für Fernseher und Boxen mit Android TV oder Google TV (z. B. Sony, Philips
 
 - **Vorlesen der Übersetzung** nutzt in der App die Android-Sprachausgabe (die WebView hat keine eigene). Fehlt die Stimme für eine Sprache, erscheint ein Hinweis: Android-Einstellungen → System → Sprache → Sprachausgabe (Text-in-Sprache), dort z. B. „Sprachausgabe von Google“ und die Sprachdaten installieren.
 - **Wort-Popup** schließt sich wieder, sobald das Wort vorgelesen ist.
+
+## Version 1.8
+
+- Layout passt genau auf den Bildschirm: die Seite lässt sich nicht mehr seitlich verschieben (kaputte CSS-Reste der alten Ladeseite entfernt).
+- Neue Seite **Offline-Audio** (Mehr → Offline-Audio, oder Einstellungen → Audio offline → „Gespeicherte Suren anzeigen“): alle Suren mit gespeichertem Audio, nach Rezitator, mit Vollständigkeit und Größe; Sure direkt öffnen oder einzeln löschen.

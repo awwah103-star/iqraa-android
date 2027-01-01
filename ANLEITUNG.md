@@ -280,3 +280,8 @@ Gilt für Fernseher und Boxen mit Android TV oder Google TV (z. B. Sony, Philips
 ## Version 1.9
 
 - Neue Schaltfläche **„Nächste Sure: …“** unter „Zurück / Weiter“: öffnet direkt die folgende Sure ab Vers 1.
+
+## Version 1.10
+
+- Hinweis „Wiedergabe starten“ unter „Transliteration · Aussprachehilfe“ entfernt.
+- Kleinerer Abstand zwischen Versnummer und Korantext.

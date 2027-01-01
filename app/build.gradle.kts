@@ -11,8 +11,8 @@ android {
         applicationId = "com.withkolan.iqraa"
         minSdk = 26            // Android 8.0 und neuer
         targetSdk = 35
-        versionCode = 10       // bei jeder veröffentlichten Version um 1 erhöhen
-        versionName = "1.9"
+        versionCode = 11       // bei jeder veröffentlichten Version um 1 erhöhen
+        versionName = "1.10"
     }
 
     // Signierschlüssel für den automatischen Bau auf GitHub (kommt aus den Repository-Secrets).

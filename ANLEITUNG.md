@@ -276,3 +276,12 @@ Gilt für Fernseher und Boxen mit Android TV oder Google TV (z. B. Sony, Philips
 
 - Layout passt genau auf den Bildschirm: die Seite lässt sich nicht mehr seitlich verschieben (kaputte CSS-Reste der alten Ladeseite entfernt).
 - Neue Seite **Offline-Audio** (Mehr → Offline-Audio, oder Einstellungen → Audio offline → „Gespeicherte Suren anzeigen“): alle Suren mit gespeichertem Audio, nach Rezitator, mit Vollständigkeit und Größe; Sure direkt öffnen oder einzeln löschen.
+
+## Version 1.9
+
+- Neue Schaltfläche **„Nächste Sure: …“** unter „Zurück / Weiter“: öffnet direkt die folgende Sure ab Vers 1.
+
+## Version 1.10
+
+- Hinweis „Wiedergabe starten“ unter „Transliteration · Aussprachehilfe“ entfernt.
+- Kleinerer Abstand zwischen Versnummer und Korantext.
